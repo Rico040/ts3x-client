@@ -447,7 +447,7 @@ class Ts3jBackend(
             if (persistNickname) {
                 settingsStore.setNickname(effectiveNickname)
             }
-            invokeIfPresent(socket, "setNickname", serverNickname(effectiveNickname))
+            invokeIfPresent(socket, "setNickname", effectiveNickname)
 
             connectedHost = host.trim()
             connectedPort = port
@@ -2916,7 +2916,7 @@ class Ts3jBackend(
 
             val socket = socketRef.get()
             if (connected && socket != null) {
-                invokeIfPresent(socket, "setNickname", serverNickname(normalized))
+                invokeIfPresent(socket, "setNickname", normalized)
                     ?: error("ts3j setNickname(String) not found")
             }
 
